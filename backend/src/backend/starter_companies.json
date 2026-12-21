@@ -1,0 +1,447 @@
+{
+  "note": "Openings change daily. example_job was open on the checked date.",
+  "source": "Mostly derived from github.com/jeffr100/israel-tech-jobs, which includes Israeli Tech Map (github.com/mluggy/techmap). Shared under ODbL 1.0.",
+  "companies": [
+    {
+      "name": "8fig",
+      "careers_url": "https://www.comeet.com/jobs/8fig/08.004",
+      "group": "junior",
+      "example_job": "IT & Junior DevOps Engineer",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Astera Labs",
+      "careers_url": "https://job-boards.greenhouse.io/asteralabs",
+      "group": "junior",
+      "example_job": "Junior Firmware SW Engineer",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Deloitte",
+      "careers_url": "https://www.comeet.com/jobs/deloitte/F7.00B",
+      "group": "junior",
+      "example_job": "Audit Intern - Student Position",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "DRS RADA TECHNOLOGIES",
+      "careers_url": "https://www.comeet.com/jobs/rada/73.009",
+      "group": "junior",
+      "example_job": "Junior Data Analyst",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Earnix",
+      "careers_url": "https://www.comeet.com/jobs/earnix/93.00B",
+      "group": "junior",
+      "example_job": "Automation Engineer - Student Position",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Elad Software",
+      "careers_url": null,
+      "group": "junior",
+      "example_job": "Junior Full Stack Developer",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Final",
+      "careers_url": "https://www.comeet.com/jobs/final/C0.009",
+      "group": "junior",
+      "example_job": "Junior System & Infrastructure Engineer",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Global-e",
+      "careers_url": "https://www.comeet.com/jobs/global-e/62.002",
+      "group": "junior",
+      "example_job": "NOC Engineer- Student Position",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "inManage",
+      "careers_url": "https://www.comeet.com/jobs/inmanage/B7.006",
+      "group": "junior",
+      "example_job": "Junior Backend Developer (PHP)",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Marvell",
+      "careers_url": "https://marvell.wd1.myworkdayjobs.com/en-US/MarvellCareers",
+      "group": "junior",
+      "example_job": "AI research intern",
+      "checked": "2026-12-01"
+    },
+    {
+      "name": "Mego Afek",
+      "careers_url": "https://www.comeet.com/jobs/megoafek/7A.003",
+      "group": "junior",
+      "example_job": "V&V Student",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Mize",
+      "careers_url": "https://www.comeet.com/jobs/mize/88.000",
+      "group": "junior",
+      "example_job": "Junior Data Scientist",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "NoTraffic",
+      "careers_url": "https://www.comeet.com/jobs/notraffic/1A.00F",
+      "group": "junior",
+      "example_job": "Junior AI Builder",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Pango",
+      "careers_url": "https://www.comeet.com/jobs/pango/59.002",
+      "group": "junior",
+      "example_job": "Junior Business Data Analyst",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Rapyd",
+      "careers_url": "https://www.comeet.com/jobs/rapyd/73.00E",
+      "group": "junior",
+      "example_job": "NOC - Student Position",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Samsung Research and Development Center Israel",
+      "careers_url": "https://www.comeet.com/jobs/samsung/D4.005",
+      "group": "junior",
+      "example_job": "Algorithm Student",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "SolarEdge",
+      "careers_url": "https://www.comeet.com/jobs/solaredge/71.00A",
+      "group": "junior",
+      "example_job": "Junior Battery Data Analyst",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Voyantis",
+      "careers_url": "https://www.comeet.com/jobs/voyantis/86.00B",
+      "group": "junior",
+      "example_job": "Data Operations Student - Nights & Weekend shifts",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "abra",
+      "careers_url": "https://www.comeet.com/jobs/abra_rnd/15.007",
+      "group": "jerusalem",
+      "example_job": "AI Project Lead with a strong",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Abra Information Technologies Ltd",
+      "careers_url": "https://www.comeet.com/jobs/abra/12.003",
+      "group": "jerusalem",
+      "example_job": "רפרנט/ית מערכות מידע",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Aman Group",
+      "careers_url": "https://aman.co.il",
+      "group": "jerusalem",
+      "example_job": "לארגון ממשלתי גדול דרוש/ה מפתח/ת אוטומציה",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "CodeValue",
+      "careers_url": "https://www.comeet.com/jobs/codevalue/81.009",
+      "group": "jerusalem",
+      "example_job": "DevOps Engineer",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Cross River",
+      "careers_url": "https://www.comeet.com/jobs/crossriver/C7.00F",
+      "group": "jerusalem",
+      "example_job": "Engineering Manager",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Fluent Trade Technologies",
+      "careers_url": "https://www.comeet.com/jobs/fluenttech/E5.00E",
+      "group": "jerusalem",
+      "example_job": "DBA MySQL",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Fullpath",
+      "careers_url": "https://www.comeet.com/jobs/autoleadstar/54.002",
+      "group": "jerusalem",
+      "example_job": "Hands-On Backend Team Lead (Jerusalem)",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "JDC",
+      "careers_url": "https://www.comeet.com/jobs/jdc/F3.004",
+      "group": "jerusalem",
+      "example_job": "סטודנט/ית לתמיכה טכנית למערכות מידע 50% משרה– ג'וינט תבת",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "JVP",
+      "careers_url": "https://www.comeet.com/jobs/jvp/35.00E",
+      "group": "jerusalem",
+      "example_job": "C/C++ developer. - Compira Labs",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Mobileye",
+      "careers_url": "https://jobs.eu.lever.co/mobileye",
+      "group": "jerusalem",
+      "example_job": "Algorithm/Software Developer Student",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "TIDE Technology",
+      "careers_url": "https://www.tidetechnology.com/careers/",
+      "group": "jerusalem",
+      "example_job": "Python-Django Server Developer",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Applied Materials",
+      "careers_url": "https://amat.wd1.myworkdayjobs.com/en-US/External",
+      "group": "center",
+      "example_job": "AI Transformation Product Manager",
+      "checked": "2026-12-01"
+    },
+    {
+      "name": "Arpeely",
+      "careers_url": "https://www.comeet.com/jobs/arpeely/57.001",
+      "group": "center",
+      "example_job": "AI Growth Builder",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Bagira",
+      "careers_url": "https://www.comeet.com/jobs/bagirasystems/47.006",
+      "group": "center",
+      "example_job": "Combat Instructor",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "BioCatch",
+      "careers_url": "https://www.comeet.com/jobs/biocatch/03.00E",
+      "group": "center",
+      "example_job": "AI & Software Infra Engineer",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Cato Networks",
+      "careers_url": "https://job-boards.greenhouse.io/catonetworks",
+      "group": "center",
+      "example_job": "Automation Engineer - Networking",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "CEVA",
+      "careers_url": "https://www.comeet.com/jobs/ceva/76.005",
+      "group": "center",
+      "example_job": "C++ Software Engineer - AI & DSP Processor Simulators",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Claroty",
+      "careers_url": "https://www.comeet.com/jobs/claroty/F2.004",
+      "group": "center",
+      "example_job": "AI Engineer",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "CommIT",
+      "careers_url": "https://www.comeet.com/jobs/comm-it/76.008",
+      "group": "center",
+      "example_job": "AI R&D Forward Deployment Engineer",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "DRIVENETS",
+      "careers_url": "https://www.comeet.com/jobs/drivenets/72.006",
+      "group": "center",
+      "example_job": "AI Platform Software Engineer",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Fetcherr",
+      "careers_url": "https://www.comeet.com/jobs/fetcherr/68.006",
+      "group": "center",
+      "example_job": "Data Engineer",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Fiverr",
+      "careers_url": "https://www.comeet.com/jobs/fiverr/60.002",
+      "group": "center",
+      "example_job": "Development Team Leader",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Gini Apps",
+      "careers_url": "https://www.comeet.com/jobs/gini-apps/66.000",
+      "group": "center",
+      "example_job": "AI System Analyst",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Island",
+      "careers_url": "https://www.comeet.com/jobs/island/09.00A",
+      "group": "center",
+      "example_job": "AI Inference Engineer",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "JFrog",
+      "careers_url": "https://job-boards.greenhouse.io/jfrog",
+      "group": "center",
+      "example_job": "Director of Product Management - Business Applications",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Kela Technologies",
+      "careers_url": "https://www.comeet.com/jobs/kelasys/2A.007",
+      "group": "center",
+      "example_job": "AI Engineer – Forward Deployed Engineering (AI FDE)",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "KPMG",
+      "careers_url": "https://www.comeet.com/jobs/somekhchaikin/F3.007",
+      "group": "center",
+      "example_job": "Data Engineer",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Linx Security",
+      "careers_url": "https://www.comeet.com/jobs/linxsecurity/99.00C",
+      "group": "center",
+      "example_job": "AI Engineer",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Majestic Labs",
+      "careers_url": "https://www.comeet.com/jobs/majesticlabs/AA.004",
+      "group": "center",
+      "example_job": "AI Kernel Engineer",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "monday.com",
+      "careers_url": "https://jobs.ashbyhq.com/monday.com",
+      "group": "center",
+      "example_job": "AI Engineer - Agentic Solutions (CCO)",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Motorola Solutions",
+      "careers_url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers",
+      "group": "center",
+      "example_job": "NPI Test Engineer",
+      "checked": "2026-12-01"
+    },
+    {
+      "name": "NICE",
+      "careers_url": "https://job-boards.greenhouse.io/nice",
+      "group": "center",
+      "example_job": "AI Product Owner",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Nova Ltd.",
+      "careers_url": "https://www.comeet.com/jobs/nova/A5.007",
+      "group": "center",
+      "example_job": "Algorithm Developer - Computer Vision & Image Processing",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "NVIDIA",
+      "careers_url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite",
+      "group": "center",
+      "example_job": "Software Engineer - SONiC Verification",
+      "checked": "2026-12-01"
+    },
+    {
+      "name": "Oriient",
+      "careers_url": "https://www.comeet.com/jobs/oriient/EA.005",
+      "group": "center",
+      "example_job": "Full Stack QA Engineer (automation and manual)",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Quantum Machines",
+      "careers_url": "https://www.comeet.com/jobs/quantummachines/D6.000",
+      "group": "center",
+      "example_job": "AI Software Engineer",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Realplay",
+      "careers_url": "https://www.comeet.com/jobs/realplay/9A.003",
+      "group": "center",
+      "example_job": "Analytics Engineer",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "ScaleOps",
+      "careers_url": "https://www.comeet.com/jobs/scaleops/99.003",
+      "group": "center",
+      "example_job": "AI Engineer",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Similarweb",
+      "careers_url": "https://job-boards.greenhouse.io/similarweb",
+      "group": "center",
+      "example_job": "AI Engineer",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Team8",
+      "careers_url": "https://www.comeet.com/jobs/team8/61.003",
+      "group": "center",
+      "example_job": "Bluespine-AI Engineer",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Upwind Security",
+      "careers_url": "https://www.comeet.com/jobs/upwind/49.004",
+      "group": "center",
+      "example_job": "AI Product Manager",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "VAST Data",
+      "careers_url": "https://www.comeet.com/jobs/vastdata/43.001",
+      "group": "center",
+      "example_job": "Big Data & Data Infrastructure Engineer",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Vega",
+      "careers_url": "https://www.comeet.com/jobs/vega/C9.009",
+      "group": "center",
+      "example_job": "AI Researcher",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Wix",
+      "careers_url": "https://jobs.smartrecruiters.com/Wix2",
+      "group": "center",
+      "example_job": "Data Engineer - Premium Services",
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "Xsight Labs",
+      "careers_url": "https://www.comeet.com/jobs/xsightlabs/46.00C",
+      "group": "center",
+      "example_job": "Engineering Program Manager",
+      "checked": "2026-12-21"
+    }
+  ]
+}
