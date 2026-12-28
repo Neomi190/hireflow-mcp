@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head><meta charset="UTF-8"><title>HireFlow</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header><b dir="ltr">HireFlow</b><button id="open" class="link">לפתוח את הדף</button></header>
+  <p id="note" role="status">קורא את המשרה…</p>
+  <form id="form" hidden>
+    <label>תפקיד<input id="title" required maxlength="200" dir="auto"></label>
+    <label>חברה<input id="company" required maxlength="200" dir="auto"></label>
+    <label>מקום<input id="location" maxlength="200" dir="auto"></label>
+    <div class="buttons">
+      <button class="btn main" data-action="inbox">לשמור</button>
+      <button class="btn" data-action="favorite">לשמור ולסמן</button>
+      <button class="btn" data-action="applied">הגשתי</button>
+    </div>
+  </form>
+  <script src="read_job.js"></script><script src="popup.js"></script>
+</body>
+</html>

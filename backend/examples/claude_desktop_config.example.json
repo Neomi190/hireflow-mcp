@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "hireflow": {
+      "command": "C:\\path\\to\\hireflow\\backend\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "backend.server"],
+      "env": {
+        "HIREFLOW_TIMEOUT": "10",
+        "HIREFLOW_SCAN_SECONDS": "30"
+      }
+    }
+  }
+}

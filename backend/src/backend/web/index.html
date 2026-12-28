@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HireFlow</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="logo" href="#home" dir="ltr">HireFlow</a>
+    <nav id="nav" aria-label="ראשי"></nav>
+    <div class="edition">
+      <span id="today"></span>
+      <button id="theme" class="link"></button>
+    </div>
+  </header>
+  <div id="progress" class="progress" hidden role="status"><span id="progress-text"></span><i id="progress-bar"></i></div>
+  <main id="main" tabindex="-1"></main>
+  <dialog id="dialog"></dialog>
+  <div id="toasts" aria-live="polite"></div>
+</body>
+</html>

@@ -442,6 +442,20 @@
       "group": "center",
       "example_job": "Engineering Program Manager",
       "checked": "2026-12-21"
+    },
+    {
+      "name": "נציבות שירות המדינה - אתר המשרות",
+      "careers_url": "https://merkava.mrp.gov.il/giusp/index.html",
+      "group": "government",
+      "example_job": null,
+      "checked": "2026-12-21"
+    },
+    {
+      "name": "מערך הדיגיטל הלאומי",
+      "careers_url": "https://govextra.gov.il/national-digital-agency/jobs/home/",
+      "group": "government",
+      "example_job": "סטודנט/ית למוקד התמיכה הטכנית",
+      "checked": "2026-12-21"
     }
   ]
 }

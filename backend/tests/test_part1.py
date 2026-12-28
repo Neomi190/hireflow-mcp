@@ -24,7 +24,7 @@ def test_every_tool_has_a_useful_description(tmp_path):
     async def scenario(client, call):
         return await client.list_tools()
     tools = run(tmp_path, scenario)
-    assert len(tools) == 6
+    assert len(tools) == 20
     assert all("Use when" in t.description and "Returns" in t.description for t in tools)
 
 
@@ -79,3 +79,18 @@ def test_removing_a_company_removes_its_jobs(tmp_path):
         return await call("remove_company", company_id=1), await call("search_jobs")
     removed, jobs = run(tmp_path, scenario)
     assert removed["data"]["jobs_removed"] == 1 and jobs["data"]["total"] == 0
+
+
+def test_application_tools_over_mcp(tmp_path):
+    async def scenario(client, call):
+        await call("add_company", name="Demo")
+        await call("add_job", company_id=1, title="Dev", url=URL)
+        return [await call("log_application", job_id=1),
+                await call("update_application_status", application_id=1, status="offer"),
+                await call("update_application_status", application_id=1, status="maybe"),
+                await call("log_interview", application_id=1, scheduled_at="2026-12-30T10:00"),
+                await call("log_interview", application_id=1, scheduled_at="tomorrow"),
+                await call("list_applications"), await call("get_application", application_id=1),
+                await call("get_follow_ups")]
+    results = run(tmp_path, scenario)
+    assert [r["ok"] for r in results] == [True, True, False, True, False, True, True, True]

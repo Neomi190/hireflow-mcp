@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from .database import Database
-from .responses import AppError
+from .responses import AppError, ErrorCode
 from .schemas import CompanyIn
 from .services import JobService
 
@@ -18,7 +18,7 @@ def load(service: JobService) -> tuple[int, int]:
             service.add_company(CompanyIn(name=item["name"], careers_url=item["careers_url"]))
             added += 1
         except AppError as error:
-            if error.code != "DUPLICATE_COMPANY":
+            if error.code != ErrorCode.DUPLICATE_COMPANY:
                 raise
             skipped += 1
     return added, skipped
