@@ -3,10 +3,10 @@
 import json
 from pathlib import Path
 
-from .database import Database
-from .responses import AppError, ErrorCode
-from .schemas import CompanyIn
-from .services import JobService
+from ..models.database import Database
+from ..models.schemas import CompanyIn
+from ..services.jobs import JobService
+from ..utils.responses import AppError, ErrorCode
 
 LIST = Path(__file__).with_name("starter_companies.json")
 

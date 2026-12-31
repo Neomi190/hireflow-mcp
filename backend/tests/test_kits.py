@@ -5,12 +5,12 @@ from pathlib import Path
 import pytest
 from docx import Document
 
-from backend.database import Database
-from backend.documents import read_document
-from backend.kits import KitService
-from backend.responses import AppError
-from backend.schemas import CompanyIn, CvIn, JobIn, KitIn
-from backend.services import JobService
+from backend.models.database import Database
+from backend.models.schemas import CompanyIn, CvIn, JobIn, KitIn
+from backend.services.jobs import JobService
+from backend.services.kits import KitService
+from backend.utils.documents import read_document
+from backend.utils.responses import AppError
 
 MASTER = "# דנה לוי\nסטודנטית לתכנות עם ניסיון בפרויקטים\n## מיומנויות\n- Python, SQL, Git"
 RESUME = "# דנה לוי\nסטודנטית לתכנות\n## מיומנויות\n### פרויקט\n- פיתוח ב-Python עם Docker ובסיסי נתונים"

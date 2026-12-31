@@ -10,16 +10,17 @@ import pytest
 from fastmcp import Client
 from fastmcp.client.transports import StdioTransport
 
-from backend import browser
-from backend.database import Database
-from backend.responses import AppError
+from backend.models.database import Database
+from backend.utils.responses import AppError
+from backend.web import browser
 
 
 def test_running_page_is_used_and_opened_on_the_job(tmp_path, monkeypatch):
     opened = []
-    monkeypatch.setattr(browser, "is_running", lambda: True)
-    monkeypatch.setattr(browser.webbrowser, "open", opened.append)
     db = Database(tmp_path / "test.db")
+    monkeypatch.setattr(browser, "ask", lambda method, path, body=None: {"ok": True, "data": {
+        "shown": False, "code": browser.code_version(db)}})
+    monkeypatch.setattr(browser.webbrowser, "open", opened.append)
     browser.open_page(db, "home", 7)
     browser.open_page(db, "apps", None)
     browser.open_page(db, "home", application_id=3)
@@ -43,7 +44,7 @@ def test_page_is_started_when_needed(tmp_path):
             return missing.structured_content, (await client.call_tool("open_hireflow_page", {})).structured_content
     missing, opened = asyncio.run(go())
     assert missing["error"]["code"] == "JOB_NOT_FOUND"
-    assert opened == {"ok": True, "data": {"opened": f"http://127.0.0.1:{port}/#home"}}
+    assert opened == {"ok": True, "data": {"opened": f"http://127.0.0.1:{port}/#home", "in_open_tab": False}}
     page = httpx.get(f"http://127.0.0.1:{port}/", trust_env=False)
     assert "HireFlow" in page.text
     os.system("pkill -f 'backend.web --background'")

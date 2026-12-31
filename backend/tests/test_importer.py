@@ -3,9 +3,9 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from backend.database import Database
-from backend.importer import clean_url
-from backend.web import create_app
+from backend.models.database import Database
+from backend.services.importer import clean_url
+from backend.web.app import create_app
 
 JOB = {"title": "Junior Developer", "company": "Acme", "url": "https://acme.com/jobs/7?id=3&utm_source=x#top",
        "description": "Python"}

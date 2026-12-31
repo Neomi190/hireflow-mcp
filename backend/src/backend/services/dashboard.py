@@ -5,18 +5,27 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from sqlalchemy import ColumnElement, func, or_, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
-from .database import Application, ApplicationKit, Company, Database, Interview, Job, MasterCv, now
-from .fit import best_first, suits
-from .match import compile_skills, matching, skills_from_cv
-from .places import spellings
-from .providers import detect
-from .quick import quick_brief
-from .responses import AppError, ErrorCode
-from .schemas import BoardFilterIn, FollowUpIn
+from ..matching.fit import best_first, common_skills, suits
+from ..matching.match import compile_skills, matching, skills_from_cv
+from ..matching.quick import quick_brief
+from ..models.database import (
+    Application,
+    ApplicationKit,
+    Company,
+    Database,
+    Interview,
+    Job,
+    MasterCv,
+    now,
+)
+from ..models.schemas import BoardFilterIn, FollowUpIn
+from ..utils.places import spellings
+from ..utils.responses import AppError, ErrorCode
 from .applications import ApplicationService
-from .services import JobService
+from .jobs import JobService
+from .providers import detect
 
 
 def utc(value: datetime | None) -> str | None:
@@ -42,7 +51,8 @@ class Dashboard:
                 "name": name.group(1).split()[0] if name else None,
                 "skills": skills_from_cv(cv),
                 "open_jobs": count(),
-                "for_me": sum(suits(job.title, job.description, cv) for job in s.scalars(select(Job).where(Job.is_open))),
+                "for_me": sum(job.is_mine or suits(job.about, cv) for job in s.scalars(
+                    select(Job).where(Job.is_open).options(selectinload(Job.application)))),
                 "entry_level": count(Job.entry_level), "favorites": count(Job.is_favorite),
                 "new_this_week": count(Job.created_at >= now() - timedelta(days=7)),
                 "applications": s.scalar(select(func.count(Application.id))),
@@ -72,17 +82,18 @@ class Dashboard:
         with self.db.session() as s:
             cv = self._cv(s)
             patterns = compile_skills(skills_from_cv(cv))
-            found = list(s.scalars(query.order_by(Job.id.desc())))
+            found = list(s.scalars(query.options(selectinload(Job.application), selectinload(Job.company))
+                                   .order_by(Job.id.desc())))
             if data.for_me:
                 chosen = best_first(found, cv)
-                found = chosen if data.sort == "match" else [job for job in found if job in chosen]
-            rows = [(job, matching(patterns, f"{job.title}\n{job.description}")) for job in found]
-            if data.sort == "match" and not data.for_me:
-                rows.sort(key=lambda row: len(row[1]), reverse=True)
-            page = rows[data.offset:data.offset + data.limit]
-            return {"total": len(rows), "jobs": [
-                {**JobService.summary(job), "skills": skills,
-                 "quick": quick_brief(job.title, job.description, cv)} for job, skills in page]}
+                ids = {job.id for job in chosen}
+                found = chosen if data.sort == "match" else [job for job in found if job.id in ids]
+            elif data.sort == "match":
+                found.sort(key=lambda job: len(common_skills(job.about, cv)), reverse=True)
+            return {"total": len(found), "jobs": [
+                {**JobService.summary(job), "skills": matching(patterns, f"{job.title}\n{job.description}"),
+                 "quick": quick_brief(job.title, job.description, cv)}
+                for job in found[data.offset:data.offset + data.limit]]}
 
     def job(self, job_id: int) -> dict:
         with self.db.session() as s:

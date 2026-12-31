@@ -1,6 +1,6 @@
 """The instant Hebrew summary, made without AI."""
 
-from backend.quick import quick_brief
+from backend.matching.quick import quick_brief
 
 CV = "## Skills\n- Languages: Python, React, JavaScript"
 

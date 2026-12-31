@@ -8,12 +8,12 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from sqlalchemy import select
 
-from .database import Company, Database, Job, now
-from .places import is_israel
+from ..models.database import Company, Database, Job, now
+from ..models.schemas import MAX_DESCRIPTION
+from ..utils.places import is_israel
+from ..utils.responses import AppError, ErrorCode
+from .jobs import JobService, is_entry_level
 from .providers import FoundJob, ProviderError, detect, fetch_jobs, new_client
-from .responses import AppError, ErrorCode
-from .schemas import MAX_DESCRIPTION
-from .services import JobService, is_entry_level
 
 log = logging.getLogger("hireflow")
 

@@ -7,13 +7,13 @@ from datetime import timedelta
 import httpx
 import pytest
 
-from backend import providers
-from backend.database import Database, Job, now
-from backend.places import is_israel
-from backend.providers import FoundJob, ProviderError, detect
-from backend.scanner import ScanService
-from backend.schemas import CompanyIn, JobIn, JobSearchIn
-from backend.services import JobService, is_entry_level
+from backend.models.database import Database, Job, now
+from backend.models.schemas import CompanyIn, JobIn, JobSearchIn
+from backend.services import providers
+from backend.services.jobs import JobService, is_entry_level
+from backend.services.providers import FoundJob, ProviderError, detect
+from backend.services.scanner import ScanService
+from backend.utils.places import is_israel
 
 COMEET_URL = "https://www.comeet.com/jobs/demo/11.001"
 

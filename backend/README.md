@@ -7,41 +7,45 @@
 ## ארכיטקטורה
 
 ```text
-Claude Desktop (Host + Client)          Browser
-        |  MCP: JSON-RPC over stdio        |  REST: HTTP on 127.0.0.1
-    server.py   20 tools                web.py, dashboard.py
-        |                                  |
-        +----------------+-----------------+
-        |
-    schemas.py           input validation (Pydantic)
-        |
-    services.py    applications.py    kits.py    scanner.py ---> providers.py ---> career sites
-        |                |              |            |
-    database.py          SQLite: data/hireflow.db     Word files: data/kits/
+Claude Desktop --stdio--> server.py ---+
+                                       +--> services/ --> models/ --> SQLite: data/hireflow.db
+Browser, Chrome --http--> web/app.py --+        |
+                                                +--> matching/  (CV and job ads)
+                                                +--> career sites, Word files: data/kits/
 ```
 
-| קובץ | תפקיד |
-|---|---|
-| `server.py` | הכלים וה-descriptions ש-Claude רואה |
-| `web.py` | הדף בדפדפן וה-REST API שלו |
-| `quick.py` | תקציר מיידי בעברית לפי כללים, בלי בינה מלאכותית |
-| `fit.py` | בוחר משרות שמתאימות לקורות החיים: בלי בכירים, עד שנתיים ניסיון, תחום טכני וכישור משותף |
-| `briefs.py` | דרישות קצרות בעברית ומה לשנות בקורות החיים לכל משרה |
-| `importer.py` | שמירת משרה מתוסף Chrome, בלי כפילויות |
-| `browser.py` | פתיחת הדף לבקשת Claude |
-| `dashboard.py` | הנתונים שהדף מציג |
-| `match.py` | אילו כישורים מקורות החיים מופיעים במשרה |
-| `web/` | הדף עצמו: HTML, CSS, JavaScript |
-| `schemas.py` | בדיקת הקלט |
-| `services.py` | הכללים של חברות ומשרות |
-| `applications.py` | הכללים של מועמדויות, ראיונות ומעקב |
-| `kits.py` | קורות חיים וערכות הגשה |
-| `documents.py` | יצירת קובץ Word מעוצב |
-| `scanner.py` | סריקה, זיהוי משרות חדשות ומשרות שנסגרו |
-| `providers.py` | קריאת Comeet, Greenhouse, Lever, Ashby ו-SmartRecruiters |
-| `places.py` | זיהוי ערים בישראל, בעברית ובאנגלית |
-| `database.py` | הטבלאות והחיבור ל-SQLite |
-| `responses.py` | מבנה אחיד לתשובות ולשגיאות |
+הקוד ב-`src/backend/` מחולק לשכבות. הלוגיקה לא יודעת מי קרא לה, ולכן Claude, הדף והתוסף עובדים עם אותו קוד.
+
+```text
+src/backend/
+├── server.py          הכניסה של Claude: 20 הכלים וה-descriptions שלהם
+├── web/               הכניסה של הדפדפן
+│   ├── app.py         ה-REST API של הדף ושל התוסף
+│   ├── browser.py     פתיחת הדף לבקשת Claude
+│   └── static/        הדף עצמו: HTML, CSS, JavaScript
+├── services/          הלוגיקה
+│   ├── jobs.py        חברות ומשרות
+│   ├── scanner.py     סריקה: משרות חדשות ומשרות שנסגרו
+│   ├── providers.py   קריאת Comeet, Greenhouse, Lever, Ashby ו-SmartRecruiters
+│   ├── applications.py  הגשות, ראיונות ומעקב
+│   ├── kits.py        קורות חיים וערכות הגשה
+│   ├── briefs.py      תקצירים בעברית ומה לשנות בקורות החיים
+│   ├── importer.py    שמירת משרה מתוסף Chrome, בלי כפילויות
+│   └── dashboard.py   הנתונים שהדף מציג
+├── matching/          התאמה לקורות החיים לפי כללים, בלי בינה מלאכותית
+│   ├── ads.py         קריאת מודעה: דרישות, שנות ניסיון, תואר
+│   ├── fit.py         אילו משרות מתאימות
+│   ├── match.py       כישורים משותפים למשרה ולקורות החיים
+│   └── quick.py       תקציר מיידי בעברית
+├── models/            הנתונים
+│   ├── database.py    הטבלאות והחיבור ל-SQLite
+│   └── schemas.py     בדיקת הקלט עם Pydantic
+├── utils/             עזרים
+│   ├── responses.py   מבנה אחיד לתשובות ולשגיאות
+│   ├── places.py      ערים בישראל, בעברית ובאנגלית
+│   └── documents.py   קובצי Word
+└── commands/          פקודות לטרמינל: seed, load_cv, check
+```
 
 ## התקנה
 
@@ -50,10 +54,10 @@ Claude Desktop (Host + Client)          Browser
 ```powershell
 uv sync
 uv run pytest
-uv run python -m backend.seed
+uv run python -m backend.commands.seed
 ```
 
-`pytest` מריץ את הבדיקות, ו-`backend.seed` טוען רשימה התחלתית של 65 גופים.
+`pytest` מריץ את הבדיקות, ו-`backend.commands.seed` טוען רשימה התחלתית של 65 גופים.
 
 ## חיבור ל-Claude Desktop
 
@@ -80,6 +84,7 @@ uv run python -m backend.seed
 |---|---|---|
 | `HIREFLOW_TIMEOUT` | כמה שניות לחכות לאתר של חברה | 10 |
 | `HIREFLOW_SCAN_SECONDS` | אחרי כמה שניות לעצור סריקה ולהמשיך בקריאה הבאה | 30 |
+| `HIREFLOW_AUTO_OPEN` | `0` מכבה את הפתיחה האוטומטית של הדף | `1` |
 | `HIREFLOW_DB` | הנתיב של מסד הנתונים | `data/hireflow.db` |
 | `HIREFLOW_PORT` | הפורט של הדף | 8765 |
 
@@ -134,14 +139,14 @@ uv run python -m backend.seed
 uv run python -m backend.web
 ```
 
-אפשר גם בלחיצה כפולה על `HireFlow.cmd`, בלי טרמינל. הדף נפתח ב-`http://127.0.0.1:8765`, ונסגר עם `Ctrl+C`. גם Claude יכול לפתוח אותו: אחרי שאלה על משרות הוא פותח אותו לבד, מסונן לפי השאלה. דף ש-Claude פתח נסגר לבד אחרי שעה בלי שימוש. הדף ו-Claude עובדים על אותו מסד נתונים, ושינוי של Claude מופיע בדף תוך כמה שניות. לחיצה על שם של חברה, או על "לבדוק עכשיו" במשרה, בודקת באתר החברה באותו רגע. משרה דהויה לא נבדקה ביממה האחרונה.
+אפשר גם בלחיצה כפולה על `HireFlow.cmd`, בלי טרמינל. הדף נפתח ב-`http://127.0.0.1:8765`, ונסגר עם `Ctrl+C`. גם Claude יכול לפתוח אותו: אחרי שאלה על משרות, חברות או מועמדויות הדף נפתח לבד, מסונן לפי השאלה. אם הדף כבר מולך, הוא עובר למקום הנכון בלי לשונית חדשה. דף ש-Claude פתח נסגר לבד אחרי שעה בלי שימוש. הדף ו-Claude עובדים על אותו מסד נתונים, ושינוי של Claude מופיע בדף תוך כמה שניות. לחיצה על שם של חברה, או על "לבדוק עכשיו" במשרה, בודקת באתר החברה באותו רגע. משרה דהויה לא נבדקה ביממה האחרונה.
 
 ## קורות חיים
 
 מעתיקים את `examples/my_cv.md` אל `data/my_cv.md`, משלימים את הפרטים, ושומרים (אפשר גם קובץ `.docx`):
 
 ```powershell
-uv run python -m backend.load_cv data/my_cv.md
+uv run python -m backend.commands.load_cv data/my_cv.md
 ```
 
 ## בדיקה בלי AI
@@ -155,11 +160,13 @@ npx @modelcontextprotocol/inspector uv run backend
 סריקה של חברה אחת מהטרמינל:
 
 ```powershell
-uv run python -m backend.check SolarEdge
+uv run python -m backend.commands.check SolarEdge
 ```
 
 ## החלטות מרכזיות
 
+- **כל מודעה מנותחת פעם אחת, כשהיא נשמרת.** חיפוש קורא רק את התוצאה, ולכן הוא מהיר גם עם אלף משרות.
+- **משרה שנשמרה ידנית או סומנה אף פעם לא מוסתרת** על ידי הסינון "מתאימות לי".
 - **סריקה שנכשלה לא סוגרת משרות.** משרה נסגרת רק כשהאתר ענה והיא לא ברשימה.
 - **מצב המשרה נפרד ממצב המועמדות,** ולכן סריקה לא משנה את המעקב האישי.
 - **לכל משרה נשמר מתי נראתה באתר.** אחרי יותר מיום Claude מתבקש להציע סריקה חוזרת.

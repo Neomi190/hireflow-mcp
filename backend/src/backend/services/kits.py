@@ -6,10 +6,10 @@ from pathlib import Path
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from .database import ApplicationKit, Database, Job, MasterCv
-from .documents import save_resume
-from .responses import AppError, ErrorCode
-from .schemas import CvIn, KitIn
+from ..models.database import ApplicationKit, Database, Job, MasterCv
+from ..models.schemas import CvIn, KitIn
+from ..utils.documents import save_resume
+from ..utils.responses import AppError, ErrorCode
 
 BLANK = re.compile(r"\[(?:השלימי|fill in)[^\]]*\]", re.IGNORECASE)
 TECH_WORD = re.compile(r"[A-Za-z][A-Za-z0-9+#.]*[A-Za-z0-9+#]|\bC\b")

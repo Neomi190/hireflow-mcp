@@ -41,7 +41,7 @@ C:\hireflow-mcp
 ```powershell
 cd C:\hireflow-mcp\backend
 uv sync
-uv run python -m backend.seed
+uv run python -m backend.commands.seed
 ```
 
 הפקודה האחרונה טוענת רשימה התחלתית של חברות. בסוף אמור להופיע `Added 65 companies`.
@@ -81,7 +81,7 @@ uv run python -m backend.seed
   ```powershell
   copy examples\my_cv.md data\my_cv.md
   notepad data\my_cv.md
-  uv run python -m backend.load_cv data/my_cv.md
+  uv run python -m backend.commands.load_cv data/my_cv.md
   ```
 
   ממלאים את הפרטים ב-Notepad ושומרים לפני שמריצים את השורה האחרונה.

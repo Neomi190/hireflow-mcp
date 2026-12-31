@@ -3,13 +3,14 @@
 import pytest
 from pydantic import ValidationError
 
-from backend.briefs import BriefService, requirements_part
-from backend.database import Database
-from backend.providers import FoundJob
-from backend.responses import AppError
-from backend.scanner import ScanService
-from backend.schemas import BriefQueueIn, BriefsIn, CompanyIn, JobSearchIn
-from backend.services import JobService
+from backend.matching.ads import requirements_part
+from backend.models.database import Database
+from backend.models.schemas import BriefQueueIn, BriefsIn, CompanyIn, JobSearchIn
+from backend.services.briefs import BriefService
+from backend.services.jobs import JobService
+from backend.services.providers import FoundJob
+from backend.services.scanner import ScanService
+from backend.utils.responses import AppError
 
 AD = "About us\nWe are great.\n\nRequirements:\n- 2 years of Python"
 

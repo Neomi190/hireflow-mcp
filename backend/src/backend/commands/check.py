@@ -1,13 +1,13 @@
-"""Try a real scan from the terminal, without Claude:  uv run python -m backend.check SolarEdge"""
+"""Try a real scan from the terminal, without Claude:  uv run python -m backend.commands.check SolarEdge"""
 
 import sys
 
 from sqlalchemy import select
 
-from .database import Company, Database
-from .scanner import ScanService
-from .schemas import JobSearchIn
-from .services import JobService
+from ..models.database import Company, Database
+from ..models.schemas import JobSearchIn
+from ..services.jobs import JobService
+from ..services.scanner import ScanService
 
 
 def main() -> None:

@@ -9,12 +9,13 @@ import httpx
 import pytest
 from fastmcp import Client
 
-from backend import providers, server
-from backend.briefs import BriefService
-from backend.database import Database
-from backend.responses import AppError, ErrorCode, structured
-from backend.schemas import BriefQueueIn, CompanyIn, JobIn
-from backend.services import JobService
+from backend import server
+from backend.models.database import Database
+from backend.models.schemas import BriefQueueIn, CompanyIn, JobIn
+from backend.services import providers
+from backend.services.briefs import BriefService
+from backend.services.jobs import JobService
+from backend.utils.responses import AppError, ErrorCode, structured
 
 
 def test_every_tool_says_when_to_use_it_and_what_it_returns():

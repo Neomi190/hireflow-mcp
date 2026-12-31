@@ -5,12 +5,21 @@ from datetime import date, datetime, timedelta
 import pytest
 from pydantic import ValidationError
 
-from backend.applications import ApplicationService
-from backend.database import Database, Job
-from backend.responses import AppError
-from backend.scanner import ScanService
-from backend.schemas import ApplicationIn, ApplicationListIn, CompanyIn, FollowUpIn, InterviewIn, JobIn, JobSearchIn, StatusIn
-from backend.services import JobService
+from backend.models.database import Database, Job
+from backend.models.schemas import (
+    ApplicationIn,
+    ApplicationListIn,
+    CompanyIn,
+    FollowUpIn,
+    InterviewIn,
+    JobIn,
+    JobSearchIn,
+    StatusIn,
+)
+from backend.services.applications import ApplicationService
+from backend.services.jobs import JobService
+from backend.services.scanner import ScanService
+from backend.utils.responses import AppError
 
 
 @pytest.fixture

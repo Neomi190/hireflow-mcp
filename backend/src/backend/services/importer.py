@@ -5,10 +5,10 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from ..models.database import Company, Database, Job
+from ..models.schemas import ApplicationIn, ImportIn
 from .applications import ApplicationService
-from .database import Company, Database, Job
-from .schemas import ApplicationIn, ImportIn
-from .services import JobService, is_entry_level
+from .jobs import JobService, is_entry_level
 
 TRACKING = {"fbclid", "gclid", "trk", "refid", "trackingid", "coref"}
 

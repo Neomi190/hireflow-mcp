@@ -5,7 +5,7 @@ It reports only what is written in the ad and can miss things. Claude's brief (b
 
 import re
 
-from .briefs import requirements_part
+from .ads import INSTEAD, requirements_part, work_years
 from .match import compile_skills, matching
 
 TECH = compile_skills([
@@ -34,12 +34,9 @@ FIELDS = [(re.compile(pattern, re.IGNORECASE), name) for pattern, name in [
     (r"software|developer|programmer|engineer|מפתח|תוכנה|מתכנת", "פיתוח והנדסה"),
 ]]
 
-YEARS = re.compile(r"(\d{1,2})\s*(\+|(?:-|–|to)\s*\d{1,2}\s*\+?)?\s*(?:years?|yrs?|שנים|שנות)\b", re.IGNORECASE)
-EXPERIENCE = re.compile(r"experience|ניסיון|נסיון", re.IGNORECASE)
 DEGREE = re.compile(r"\b(?:bachelor|b\.?sc|m\.?sc|degree in|(?:academic|university|engineering|science) degree)|תואר",
                     re.IGNORECASE)
 ADVANTAGE = re.compile(r"advantage|\ba plus\b|preferred|nice to have|bonus|יתרון", re.IGNORECASE)
-INSTEAD = re.compile(r"equivalent|or relevant|ניסיון מקביל", re.IGNORECASE)
 STUDYING = re.compile(r"student|pursuing|currently (?:studying|enrolled)|סטודנט", re.IGNORECASE)
 WORK = [(re.compile(pattern, re.IGNORECASE), name) for pattern, name in [
     (r"\bstudent (?:position|role|job)|\bintern(?:ship)?\b|משרת סטודנט", "משרת סטודנט או התמחות"),
@@ -47,17 +44,10 @@ WORK = [(re.compile(pattern, re.IGNORECASE), name) for pattern, name in [
     (r"remote (?:work|position|role|job)|fully remote|עבודה מהבית", "מהבית")]]
 
 
-def _years(lines: list[str]) -> str | None:
-    found = []
-    for line in lines:
-        if EXPERIENCE.search(line):
-            for number, more in YEARS.findall(line):
-                text = f"{number}{re.sub(r'\s*(?:-|–|to)\s*', ' עד ', more).rstrip()}"
-                if text not in found:
-                    found.append(text)
-            if "שנתיים" in line:
-                found.append("שנתיים")
-    return " / ".join("שנה" if x == "1" else f"{x} שנים" if x[0].isdigit() else x for x in found[:2]) or None
+def _years(description: str) -> str | None:
+    texts = [f"{first} עד {last} שנים" if last else f"{first}+ שנים" if plus else "שנה" if first == 1 else f"{first} שנים"
+             for first, last, plus in work_years(description)]
+    return " / ".join(list(dict.fromkeys(texts))[:2]) or None
 
 
 def _degree(lines: list[str]) -> str | None:
@@ -80,7 +70,7 @@ def quick_brief(title: str, description: str, cv: str) -> dict:
     in_cv = set(matching(TECH, cv))
     facts = {
         "תחום": next((name for pattern, name in FIELDS if pattern.search(title)), None),
-        "ניסיון": _years(lines),
+        "ניסיון": _years(description),
         "תואר": _degree(lines),
         "אנגלית": "מוזכרת" if re.search(r"\benglish\b|אנגלית", needs, re.IGNORECASE) else None,
         "טכנולוגיות": ", ".join(tech[:8]) or None,

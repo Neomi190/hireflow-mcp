@@ -5,9 +5,15 @@ from datetime import date, datetime, timedelta
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from .database import Application, Database, Interview, Job, StatusChange
-from .responses import AppError, ErrorCode
-from .schemas import ApplicationIn, ApplicationListIn, FollowUpIn, InterviewIn, StatusIn
+from ..models.database import Application, Database, Interview, Job, StatusChange
+from ..models.schemas import (
+    ApplicationIn,
+    ApplicationListIn,
+    FollowUpIn,
+    InterviewIn,
+    StatusIn,
+)
+from ..utils.responses import AppError, ErrorCode
 
 # In these statuses I am still waiting for the company.
 IN_PROGRESS = ["applied", "waiting", "phone_screen", "technical_interview", "home_assignment", "further_interview"]

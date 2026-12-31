@@ -5,14 +5,13 @@ import re
 from datetime import timedelta, timezone
 
 from sqlalchemy import func, or_, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
-from .database import Company, Database, Job, MasterCv, now
-from .fit import best_first, common_skills, years_required
-from .places import spellings
-from .responses import AppError, ErrorCode
-from .schemas import CompanyIn, JobIn, JobSearchIn
-
+from ..matching.fit import best_first, common_skills
+from ..models.database import Company, Database, Job, MasterCv, now
+from ..models.schemas import CompanyIn, JobIn, JobSearchIn
+from ..utils.places import spellings
+from ..utils.responses import AppError, ErrorCode
 
 ENTRY_LEVEL = re.compile(
     r"\b(junior|jr|student|students|intern|internship|graduate|entry[ -]level)\b|סטודנט|ג'וניור|ג׳וניור|מתמח|ללא ניסיון",
@@ -107,12 +106,12 @@ class JobService:
             query = query.where(Job.is_open)
         with self.db.session() as s:
             if data.for_me:
-                everything = list(s.scalars(query))
+                everything = list(s.scalars(query.options(selectinload(Job.application), selectinload(Job.company))))
                 cv = s.scalar(select(MasterCv.content).order_by(MasterCv.id.desc()).limit(1)) or ""
                 good = best_first(everything, cv)
                 return {"total": len(good), "hidden_not_suitable": len(everything) - len(good), "jobs": [
-                    {**self.summary(job), "skills_in_cv": common_skills(job.title, job.description, cv),
-                     "years_required": years_required(job.description) if job.description else None}
+                    {**self.summary(job), "skills_in_cv": common_skills(job.about, cv),
+                     "years_required": job.about["years"] if job.about["ad"] else None}
                     for job in good[:data.limit]]}
             total = s.scalar(select(func.count()).select_from(query.subquery()))
             jobs = s.scalars(query.order_by(Job.id.desc()).limit(data.limit))

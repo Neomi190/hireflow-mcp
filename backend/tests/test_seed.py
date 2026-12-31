@@ -1,6 +1,6 @@
-from backend.database import Database
-from backend.seed import load
-from backend.services import JobService
+from backend.commands.seed import load
+from backend.models.database import Database
+from backend.services.jobs import JobService
 
 
 def test_starter_list_loads_once(tmp_path):

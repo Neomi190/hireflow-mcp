@@ -4,23 +4,13 @@ The server has no AI, so it cannot translate or advise. It hands Claude the rele
 """
 
 import json
-import re
 
 from sqlalchemy import case, func, or_, select
 
-from .database import Application, Database, Job, MasterCv
-from .responses import AppError, ErrorCode
-from .schemas import BriefQueueIn, BriefsIn
-
-REQUIREMENTS = re.compile(
-    r"(?im)^\W*(requirements?|qualifications?|what (?:you['’]?ll|we|you) (?:need|bring|have)|who you are|must[- ]haves?|"
-    r"about you|what we['’]?re looking for|you have|דרישות|כישורים|מה אנחנו מחפשים)\b[^\n]{0,40}$")
-
-
-def requirements_part(description: str, size: int = 2200) -> str:
-    """The part of a long description that starts at its requirements title."""
-    found = REQUIREMENTS.search(description)
-    return description[found.start() if found else 0:][:size].strip()
+from ..matching.ads import requirements_part
+from ..models.database import Application, Database, Job, MasterCv
+from ..models.schemas import BriefQueueIn, BriefsIn
+from ..utils.responses import AppError, ErrorCode
 
 
 class BriefService:

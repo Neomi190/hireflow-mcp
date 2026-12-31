@@ -3,14 +3,14 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from backend.database import Database
-from backend.kits import KitService
-from backend.match import compile_skills, matching, skills_from_cv
-from backend.providers import FoundJob, ProviderError
-from backend.scanner import ScanService
-from backend.schemas import CompanyIn, CvIn, JobIn, KitIn
-from backend.services import JobService
-from backend.web import create_app
+from backend.matching.match import compile_skills, matching, skills_from_cv
+from backend.models.database import Database
+from backend.models.schemas import CompanyIn, CvIn, JobIn, KitIn
+from backend.services.jobs import JobService
+from backend.services.kits import KitService
+from backend.services.providers import FoundJob, ProviderError
+from backend.services.scanner import ScanService
+from backend.web.app import create_app
 
 CV = "# נעמה כהן\nסטודנטית לתכנות\n## מיומנויות\n- שפות: Python, C#, Java\n- שרת: Node.js, REST API\n- עבודה עם Claude"
 SITE = "https://example.com/"

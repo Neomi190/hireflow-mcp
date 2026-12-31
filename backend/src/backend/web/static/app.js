@@ -18,7 +18,7 @@ const ERRORS = {SCAN_RUNNING: "כבר רצה סריקה. חכי שתסתיים �
   SAME_STATUS: "זה כבר הסטטוס שלה.", INVALID_INPUT: "אחד הפרטים לא תקין. בדקי את התאריך ונסי שוב.",
   JOB_NOT_FOUND: "המשרה לא נמצאה. רענני את הדף."};
 const filters = {text: "", location: "", company_id: "", for_me: true, entry_level: false, favorites: false, days: "", sort: "match"};
-let version = null, busy = false, companyName = "", shown = 30;
+let version = null, code = null, seen = null, busy = false, companyName = "", shown = 30;
 
 // ---------- small helpers ----------
 function h(tag, props, ...kids) {
@@ -423,13 +423,14 @@ async function render() {
   $("nav").replaceChildren(...Object.entries(PAGES).map(([key, name]) => h("a", {href: `#${key}`, "aria-current": key === current && "page"}, name)));
   document.title = current === "home" ? "HireFlow" : `${PAGES[current]} | HireFlow`;
   try {
+    version = (await api("state")).version;  // first, so that a change during the drawing is not missed
     const content = await {home, jobs: () => jobsScreen(id), apps: appsScreen, companies: companiesScreen, kits: kitsScreen}[current]();
     if (mine !== turn) return;
     const typing = document.activeElement?.id === "search" ? document.activeElement.selectionStart : null;
     $("main").replaceChildren(...content.flat().filter(Boolean));
     if (typing !== null && $("search")) { $("search").focus(); $("search").setSelectionRange(typing, typing); }
-    version = await api("version");
   } catch (error) {
+    version = null;  // so the page keeps trying
     if (mine === turn) $("main").replaceChildren(empty("הנתונים לא נטענו", error.message, h("button", {class: "btn main", onclick: render}, "לנסות שוב")));
   }
 }
@@ -448,10 +449,19 @@ try { saved = localStorage.getItem("theme"); } catch { /* first visit */ }
 setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
 render();
 
-// When Claude saves something, the page updates by itself.
-setInterval(async () => {
-  const typing = ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName);
-  if (busy || version === null) return;
-  // Asking also tells the server that the page is still open, so it does not close.
-  try { const latest = await api("version"); if (latest !== version && !document.hidden && !typing && !$("dialog").open) render(); } catch { /* the server is closed */ }
-}, 7000);
+// When Claude saves something or shows something, the page follows by itself.
+async function follow() {
+  const free = !document.hidden && !$("dialog").open;
+  let state;
+  try { state = await api(`state?visible=${free ? 1 : 0}`); } catch { version = null; return; }  // closed: keep trying
+  if (code && state.code !== code) return location.reload();  // HireFlow was updated
+  code = state.code;
+  const show = seen === null ? state.just_now && state.seq > 0 : state.seq > seen;
+  if (!free) return;  // later, when the user comes back
+  seen = state.seq;
+  if (show && location.hash !== `#${state.place}`) { location.hash = state.place; return; }
+  if (state.version !== version && !busy) render();
+}
+setInterval(follow, 2000);
+document.addEventListener("visibilitychange", () => document.hidden || follow());
+follow();

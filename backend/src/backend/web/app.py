@@ -3,6 +3,7 @@
 A second door to the same services that the MCP server uses. No rule is written twice.
 """
 
+import hashlib
 import logging
 import os
 import sys
@@ -19,19 +20,34 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from .applications import ApplicationService
-from .dashboard import Dashboard
-from .database import Database
-from .importer import ImportService
-from .responses import AppError, ErrorCode, structured
-from .scanner import ScanService
-from .schemas import ApplicationIn, BoardFilterIn, ImportIn, InterviewIn, StatusIn
-from .services import JobService
+from ..models.database import Database
+from ..models.schemas import (
+    ApplicationIn,
+    BoardFilterIn,
+    ImportIn,
+    InterviewIn,
+    StatusIn,
+)
+from ..services.applications import ApplicationService
+from ..services.dashboard import Dashboard
+from ..services.importer import ImportService
+from ..services.jobs import JobService
+from ..services.scanner import ScanService
+from ..utils.responses import AppError, ErrorCode, structured
 
 HOST, PORT = "127.0.0.1", int(os.environ.get("HIREFLOW_PORT", 8765))
 ADDRESS = f"http://{HOST}:{PORT}"
 IDLE_MINUTES = 60  # a page that Claude opened closes itself when nobody uses it
-PAGES = Path(__file__).with_name("web")
+PAGES = Path(__file__).with_name("static")
+SCREENS = {"home", "jobs", "apps", "companies", "kits"}
+VISIBLE_FOR = 5  # seconds; a page that asked for news this recently is on the screen now
+
+
+def code_version(db: Database) -> str:
+    """Changes when the code is updated or another database is used, so an old page server can be replaced."""
+    files = sorted([*PAGES.parents[1].rglob("*.py"), *PAGES.glob("*.*")])
+    text = f"{db.engine.url.database}" + "".join(f"{f.name}{f.stat().st_mtime_ns}" for f in files)
+    return hashlib.sha256(text.encode()).hexdigest()[:12]
 
 
 def create_app(db: Database, scanner: ScanService | None = None) -> FastAPI:
@@ -42,6 +58,9 @@ def create_app(db: Database, scanner: ScanService | None = None) -> FastAPI:
     scanner = scanner or ScanService(db)
     scanning = threading.Lock()
     app.state.last_used = time.monotonic()
+    app.state.stop = lambda: None  # main() connects it to the real server
+    started_with = code_version(db)
+    screen = {"seq": 0, "place": "", "at": 0.0, "seen": -99.0}
 
     @app.middleware("http")
     async def protect(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
@@ -74,6 +93,34 @@ def create_app(db: Database, scanner: ScanService | None = None) -> FastAPI:
         """Changes whenever the database changes, so the page knows when Claude saved something."""
         path = Path(db.engine.url.database)
         return {"ok": True, "data": path.stat().st_mtime_ns}
+
+    @app.get("/api/state")
+    def state(visible: int = 0) -> dict:
+        """The page asks this every two seconds: is there anything new, and should I show something else?"""
+        clock = time.monotonic()
+        if visible:
+            screen["seen"] = clock
+        return {"ok": True, "data": {"version": Path(db.engine.url.database).stat().st_mtime_ns, "code": started_with,
+                                     "seq": screen["seq"], "place": screen["place"],
+                                     "just_now": clock - screen["at"] < 10}}
+
+    @app.post("/api/show")
+    def show(body: dict = Body()) -> dict:
+        """Claude wants to show a place. shown=False means that no page is on the screen, so open a new tab."""
+        clock, place = time.monotonic(), str(body.get("place"))
+        if place.split("/")[0].split("?")[0] not in SCREENS:
+            return {"ok": False}
+        repeated = place == screen["place"] and clock - screen["at"] < 15
+        on_screen = clock - screen["seen"] < VISIBLE_FOR
+        tab_is_opening = screen["seq"] > 0 and clock - screen["at"] < 8
+        if not repeated:
+            screen.update(seq=screen["seq"] + 1, place=place, at=clock)
+        return {"ok": True, "data": {"shown": repeated or on_screen or tab_is_opening}}
+
+    @app.post("/api/stop")
+    def stop() -> dict:
+        app.state.stop()
+        return {"ok": True}
 
     @app.get("/api/summary")
     def summary() -> Response:
@@ -169,6 +216,7 @@ def main() -> None:
     logging.basicConfig(level=logging.WARNING)
     app = create_app(Database())
     server = uvicorn.Server(uvicorn.Config(app, host=HOST, port=PORT, log_level="warning"))
+    app.state.stop = lambda: setattr(server, "should_exit", True)
     if "--background" in sys.argv:  # started by Claude, see browser.py
         def close_when_idle() -> None:
             while time.monotonic() - app.state.last_used < IDLE_MINUTES * 60:
